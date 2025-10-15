@@ -1,0 +1,24 @@
+# Template file for 'bitwarden'
+pkgname=bitwarden
+year=2025
+version=9.0
+revision=1
+only_for_archs="x86_64"
+short_desc="The most trusted password manager. Defend against hackers and data breaches with Bitwarden, the best password manager for securely managing and sharing sensitive information."
+maintainer="the_void_walker <the_void_walker@disroot.org>"
+license="GPL-3.0"
+homepage="https://bitwarden.com/"
+distfiles="https://github.com/bitwarden/clients/releases/download/desktop-v${year}.${version}/Bitwarden-${year}.${version}-amd64.deb"
+checksum=1632c74cea56c93f56f80d19fcddb88aa946a2f2477985ba11b819fa77de94ca
+nostrip=yes
+
+do_install() {
+    vcopy opt /
+	vcopy usr /
+
+    rm -rf ${DESTDIR}/usr/share/doc
+    rm -rf ${DESTDIR}/usr/share/icons
+
+    vmkdir /usr/bin
+    ln -sfr /opt/Bitwarden/bitwarden-app ${DESTDIR}/usr/bin/bitwarden
+}

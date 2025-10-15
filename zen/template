@@ -1,0 +1,23 @@
+# template file for 'zen'
+pkgname=zen
+version=1.16.4b
+revision=1
+only_for_archs="x86_64"
+short_desc="Welcome to a calmer internet. Beautifully designed, privacy-focused, and packed with features. We care about your experience, not your data."
+maintainer="the_void_walker <the_void_walker@disroot.org>"
+license="MPL-2.0"
+homepage="https://zen-browser.app/"
+distfiles="https://github.com/zen-browser/desktop/releases/download/${version}/zen.linux-x86_64.tar.xz"
+checksum=1fe3081479c73327c70a4b74c44781b42c796be9214bf2a5831fad5e6792c41b
+nostrip=yes
+
+do_install() {
+    vmkdir opt/zen
+    vcopy * opt/zen
+
+    vmkdir usr/share/applications
+    vinstall ${FILESDIR}/zen.desktop 644 usr/share/applications
+
+    vmkdir usr/bin/
+    ln -sfr /opt/zen/zen ${DESTDIR}/usr/bin/zen
+}

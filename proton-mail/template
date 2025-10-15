@@ -1,0 +1,26 @@
+# Template file for 'proton-mail'
+pkgname=proton-mail
+version=1.9.1
+revision=1
+only_for_archs="x86_64"
+short_desc="Secure email that protects your privacy. Keep your conversations private with Proton Mail, an encrypted email service based in Switzerland."
+hostmakedepends="tar xz"
+maintainer="the_void_walker <the_void_walker@disroot.org>"
+license="GPL-3.0-or-later"
+homepage="https://proton.me/mail"
+distfiles="https://proton.me/download/mail/linux/${version}/ProtonMail-desktop-beta.deb"
+checksum=3f68bfb97fbe175254830494ca77586b38cb4822b598ff974862023d4a28d551
+nostrip=yes
+
+do_extract() {
+    mkdir -p ${DESTDIR}
+    ar x ${XBPS_SRCDISTDIR}/${pkgname}-${version}/ProtonMail-desktop-beta.deb
+}
+
+do_install() {
+    tar xf data.tar.xz -C ${DESTDIR}
+
+    rm -rf ${DESTDIR}/usr/share/doc
+    rm -rf ${DESTDIR}/usr/share/lintian
+    rm -rf ${DESTDIR}/usr/share/pixmaps
+}

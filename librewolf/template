@@ -1,0 +1,31 @@
+# Template file for 'librewolf'
+pkgname=librewolf
+version=143.0.4
+revision=1
+only_for_archs="x86_64"
+short_desc="A custom version of Firefox, focused on privacy, security and freedom."
+hostmakedepends="tar xz"
+maintainer="the_void_walker <the_void_walker@disroot.org>"
+license="MPL-2.0"
+homepage="https://librewolf.net/"
+distfiles="https://repo.librewolf.net/pool/librewolf-${version}-1-linux-x86_64-deb.deb"
+checksum=5592b9d039be858a1521872ab68ab14a2852ca077c5e3d283fe9723449b0d73e
+nostrip=yes
+
+do_extract() {
+    mkdir -p ${DESTDIR}
+    ar x ${XBPS_SRCDISTDIR}/${pkgname}-${version}/librewolf-${version}-1-linux-x86_64-deb.deb
+}
+
+do_install() {
+    tar xf data.tar.xz -C ${DESTDIR}
+
+    vmkdir opt
+    mv ${DESTDIR}/usr/share/librewolf ${DESTDIR}/opt/
+
+    rm -rf ${DESTDIR}/usr/share/icons
+
+    vinstall ${FILESDIR}/librewolf.desktop 644 usr/share/applications/
+
+    ln -sfr /opt/librewolf/librewolf ${DESTDIR}/usr/bin/librewolf
+}

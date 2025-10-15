@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Zen Browser
+Comment=Navegador personalizable y centrado en la privacidad
+Exec=/opt/zen/zen %U
+Terminal=false
+StartupWMClass=zen
+Categories=Network;WebBrowser;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;

@@ -1,0 +1,23 @@
+# Template file for 'freetube'
+pkgname=freetube
+version=0.23.9
+revision=1
+only_for_archs="x86_64"
+short_desc="The Private YouTube Client"
+maintainer="the_void_walker <the_void_walker@disroot.org>"
+license="AGPL-3.0-or-later"
+homepage="https://freetubeapp.io/"
+distfiles="https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_beta_amd64.deb"
+checksum=bb18ee3cfadcddf71ee050bc9162f8ad71152754d8dafcf873e042f170929d94
+nostrip=yes
+
+do_install() {
+    vcopy opt /
+	vcopy usr /
+
+    rm -rf ${DESTDIR}/usr/share/doc
+    rm -rf ${DESTDIR}/usr/share/icons
+
+    vmkdir /usr/bin
+    ln -sfr /opt/FreeTube/freetube ${DESTDIR}/usr/bin/freetube
+}
