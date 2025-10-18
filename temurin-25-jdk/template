@@ -1,0 +1,29 @@
+# Template file for 'temurin-25-jdk'
+pkgname=temurin-25-jdk
+version=25.0.0.0.0+36
+revision=1
+only_for_archs="x86_64"
+short_desc="OpenJDK Based: Eclipse Temurin offers high-performance, cross-platform, open source Java™ Runtimes binaries that are enterprise-ready and Java SE TCK certified and AQAvit verified for general use in the Java Ecosystem."
+hostmakedepends="tar xz"
+maintainer="the_void_walker <the_void_walker@disroot.org>"
+license="MPL-2.0"
+homepage="https://adoptium.net/"
+distfiles="https://packages.adoptium.net/artifactory/deb/pool/main/t/temurin-25/temurin-25-jdk_${version}-0_amd64.deb"
+checksum=b9fff20a0d7ebe47a3f1f8181ff2ae6527b028e395e82b5428f637261f11a753
+nostrip=yes
+
+do_extract() {
+    mkdir -p ${DESTDIR}
+    ar x ${XBPS_SRCDISTDIR}/${pkgname}-${version}/temurin-25-jdk_${version}-0_amd64.deb
+}
+
+do_install() {
+    tar xf data.tar.xz -C ${DESTDIR}
+    rm -rf ${DESTDIR}/usr/share
+
+    vmkdir opt
+    mv ${DESTDIR}/usr/lib/jvm/temurin-25-jdk-amd64 ${DESTDIR}/opt/
+
+    vmkdir usr/bin
+    find ${DESTDIR}/opt/temurin-25-jdk-amd64/bin -maxdepth 1 -type f -exec ln -sfr {} ${DESTDIR}/usr/bin \;
+}
